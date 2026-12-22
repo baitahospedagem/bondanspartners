@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { Inter, Rethink_Sans } from 'next/font/google';
 import './globals.css';
@@ -32,7 +33,9 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={`${inter.variable} ${rethink.variable}`}>
       <body className="bg-[#001429] text-[#FAFAFA] font-sans antialiased selection:bg-gold-gradient selection:text-[#353535]">
-        <Navbar />
+        <Suspense fallback={null}>
+          <Navbar />
+        </Suspense>
         <main className="min-h-screen">{children}</main>
         <Footer />
         <LgpdBanner />

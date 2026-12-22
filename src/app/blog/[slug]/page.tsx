@@ -5,6 +5,11 @@ import { ArrowLeft, Gem } from 'lucide-react';
 import { LeadForm } from '@/components/LeadForm';
 import { PageHero } from '@/components/PageHero';
 
+export function generateStaticParams() {
+  const cms = readCmsData();
+  return cms.blogPosts.map((p) => ({ slug: p.slug }));
+}
+
 export default async function SingleBlogPage({
   params,
 }: {

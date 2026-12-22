@@ -4,6 +4,11 @@ import { readCmsData } from '@/lib/cms';
 import { ArrowLeft } from 'lucide-react';
 import { LeadForm } from '@/components/LeadForm';
 
+export function generateStaticParams() {
+  const cms = readCmsData();
+  return cms.cbiInsights.map((p) => ({ slug: p.slug }));
+}
+
 export default async function CbiInsightSinglePage({
   params,
 }: {
